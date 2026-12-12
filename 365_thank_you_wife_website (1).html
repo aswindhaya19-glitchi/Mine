@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8d123f">
+<title>365 Reasons I Thank You, My Love</title>
+<style>
+:root{--rose:#a81750;--pink:#ffb7cc;--cream:#fff4f1}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#fff;background:radial-gradient(circle at 20% 15%,#ffb8ca 0,#b52d63 35%,#390d2b 100%);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit}.top{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:5;gap:8px}.pill{border:1px solid #ffffff70;background:#ffffff20;color:white;border-radius:30px;padding:10px 14px;backdrop-filter:blur(8px);cursor:pointer}
+main{min-height:100vh;display:grid;place-items:center;padding:80px 18px 35px}.panel{width:min(720px,100%);text-align:center;background:#fff1f0e8;color:#641b39;border:1px solid #fff;border-radius:28px;padding:clamp(24px,6vw,54px);box-shadow:0 20px 80px #21001480;position:relative;overflow:hidden}
+.kicker{letter-spacing:3px;text-transform:uppercase;font:12px Arial,sans-serif;color:#a33a60}.bigheart{font-size:52px;animation:pulse 1.5s infinite}.title{font-size:clamp(34px,8vw,60px);margin:12px 0;color:#941d4c}.sub{font:16px/1.6 Arial,sans-serif;color:#74324c}.primary{background:linear-gradient(120deg,#9d174c,#e34c7c);border:0;border-radius:30px;color:white;padding:14px 25px;margin:10px 5px;cursor:pointer;box-shadow:0 8px 20px #a8175040}.secondary{background:#fff;border:1px solid #d98aa5;border-radius:30px;color:#8e2450;padding:12px 20px;cursor:pointer;margin:5px}
+.quote{font-size:clamp(25px,5.5vw,42px);line-height:1.35;min-height:180px;display:grid;place-items:center;margin:24px 0;color:#7d1741}.counter{font:13px Arial,sans-serif;letter-spacing:2px;color:#a34467}.ornament{font-size:24px;color:#d34e7b;letter-spacing:8px}.hide{display:none!important}
+.heart{position:fixed;bottom:-40px;pointer-events:none;animation:float 8s linear forwards;opacity:.65;z-index:0}
+@keyframes float{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}@keyframes pulse{50%{transform:scale(1.15)}}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.quote.animate{animation:fade .8s ease}
+#reader{width:100%;max-width:420px;margin:15px auto;color:#6b2341;font:14px Arial,sans-serif}#qrout{margin:18px auto;max-width:260px;background:white;padding:12px;border-radius:12px}#qrout img{max-width:100%}
+input{width:min(100%,440px);padding:13px;border-radius:12px;border:1px solid #d98aa5;margin:8px 0;color:#63213d}
+.small{font:12px/1.5 Arial,sans-serif;color:#89536a}.end{font-size:clamp(28px,6vw,46px);line-height:1.3}
+</style>
+</head>
+<body>
+<div class="top">
+ <button class="pill" onclick="showHome()">♥ Our little world</button>
+ <button class="pill" onclick="showTools()">QR Scanner / Creator</button>
+</div>
+<main>
+<section id="home" class="panel">
+ <div class="bigheart">♥</div><div class="kicker">A little love, 365 times</div>
+ <h1 class="title">365 Thank Yous<br>For My Wife</h1>
+ <p class="sub">For every smile, every memory, every little thing you do…<br>this is my heart saying thank you.</p>
+ <div class="ornament">♡ ✧ ♡ ✧ ♡</div>
+ <button class="primary" onclick="startJourney()">Open your 365 thank-yous</button>
+ <p class="small">A new message appears every 2 seconds. Just relax and feel the love.</p>
+</section>
+<section id="journey" class="panel hide">
+ <div class="kicker">A thousand feelings, one favourite person</div>
+ <div class="bigheart">♥</div>
+ <div id="quote" class="quote">You make ordinary days feel magical.</div>
+ <div class="ornament">❀ ♡ ❀</div>
+ <div id="counter" class="counter">1 / 365</div>
+ <p class="small">With all my love, always.</p>
+</section>
+<section id="ending" class="panel hide">
+ <div class="bigheart">♥</div><div class="kicker">365 little thank-yous, one endless love</div>
+ <h1 class="end">Thank you for being my favourite part of life, my pondati.</h1>
+ <p class="sub">I could write 365 more, and it still wouldn't be enough to explain how grateful I am for you. I love you, endlessly. ❤️</p>
+ <button class="primary" onclick="restart()">Read them all again</button>
+</section>
+<section id="tools" class="panel hide">
+ <div class="bigheart">♡</div><div class="kicker">Share our little world</div>
+ <h1 class="title">QR Scanner & Creator</h1>
+ <p class="sub">After publishing this website, paste its public link below to create a QR code. Your wife can scan it to open the 365 thank-yous.</p>
+ <input id="siteurl" type="url" placeholder="Paste your published website link (https://...)">
+ <div><button class="primary" onclick="makeQR()">Create my QR code</button></div>
+ <div id="qrout"></div>
+ <p class="small">To scan a QR code and open a link, use the scanner below or your phone camera.</p>
+ <div id="reader"></div>
+ <button class="secondary" onclick="startScan()">Start camera scanner</button>
+ <button class="secondary" onclick="stopScan()">Stop scanner</button>
+ <p id="scanresult" class="small"></p>
+ <button class="secondary" onclick="showHome()">Back</button>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script>
+const messages = [
+"Thank you for choosing me, even on the ordinary days.",
+"Thank you for making my heart feel at home.",
+"Thank you for every smile you bring into my life.",
+"Thank you for listening to even my smallest stories.",
+"Thank you for understanding the words I cannot say.",
+"Thank you for being my peace in a noisy world.",
+"Thank you for every memory we are creating together.",
+"Thank you for making distance feel a little smaller.",
+"Thank you for believing in me when I doubt myself.",
+"Thank you for loving me in your own beautiful way.",
+"Thank you for every little effort you make for us.",
+"Thank you for making me laugh when I need it most.",
+"Thank you for being patient with my silly moods.",
+"Thank you for trusting me with your heart.",
+"Thank you for making simple moments unforgettable.",
+"Thank you for being the first person I want to tell everything.",
+"Thank you for every good morning and every good night.",
+"Thank you for making my world softer and brighter.",
+"Thank you for holding my hand through life's ups and downs.",
+"Thank you for being wonderfully, uniquely you.",
+"Thank you for every time you made me feel special.",
+"Thank you for caring about the little details.",
+"Thank you for every hug that feels like home.",
+"Thank you for making me proud to call you my wife.",
+"Thank you for sharing your dreams with me.",
+"Thank you for letting me be part of your world.",
+"Thank you for every kind word you give me.",
+"Thank you for making love feel like a safe place.",
+"Thank you for every silly joke only we understand.",
+"Thank you for being my favourite notification.",
+"Thank you for every second you spend with me.",
+"Thank you for making me want to become better.",
+"Thank you for accepting my imperfect side.",
+"Thank you for every moment you stand beside me.",
+"Thank you for turning little things into big happiness.",
+"Thank you for your beautiful heart.",
+"Thank you for every time you make me feel seen.",
+"Thank you for making our story worth every chapter.",
+"Thank you for being my today and my tomorrow.",
+"Thank you for every bit of love you give so freely."
+];
+// Create 365 distinct messages from 40 original sentiments with 9 varied heartfelt framings.
+const frames = [
+ s => s,
+ s => "If I could pause one moment to appreciate you, it would be this: " + s.charAt(0).toLowerCase()+s.slice(1),
+ s => "A note from my heart: " + s,
+ s => "One more reason I fall for you: " + s.replace(/^Thank you for /i,"you "),
+ s => "Today, I want you to remember this — " + s,
+ s => "My love, " + s.charAt(0).toLowerCase()+s.slice(1),
+ s => "I may not say it enough, but " + s.charAt(0).toLowerCase()+s.slice(1),
+ s => "A little thank-you wrapped in a hug: " + s,
+ s => "Forever grateful for this: " + s.charAt(0).toLowerCase()+s.slice(1)
+];
+const quotes = Array.from({length:365},(_,i)=>frames[Math.floor(i/40)%frames.length](messages[i%messages.length]) + (i>=40 ? " (and I mean it, every single day)." : ""));
+let index=0,timer=null,scanner=null;
+function hideAll(){['home','journey','ending','tools'].forEach(id=>document.getElementById(id).classList.add('hide'))}
+function showHome(){stopScan();clearInterval(timer);hideAll();document.getElementById('home').classList.remove('hide')}
+function showTools(){clearInterval(timer);hideAll();document.getElementById('tools').classList.remove('hide')}
+function startJourney(){index=0;hideAll();document.getElementById('journey').classList.remove('hide');render();clearInterval(timer);timer=setInterval(next,2000)}
+function render(){const q=document.getElementById('quote');q.classList.remove('animate');void q.offsetWidth;q.textContent=quotes[index];q.classList.add('animate');document.getElementById('counter').textContent=(index+1)+' / 365'}
+function next(){if(index<364){index++;render()}else{clearInterval(timer);hideAll();document.getElementById('ending').classList.remove('hide')}}
+function restart(){startJourney()}
+function floatHeart(){const h=document.createElement('div');h.className='heart';h.textContent=['♥','♡','💗','✧'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(15+Math.random()*25)+'px';h.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),11000)}
+setInterval(floatHeart,650);
+function makeQR(){const url=document.getElementById('siteurl').value.trim(),out=document.getElementById('qrout');out.innerHTML='';if(!/^https?:\/\//i.test(url)){out.textContent='Please enter your published https:// website link first.';return}if(!window.QRCode){out.textContent='QR generator needs an internet connection. Please try again.';return}new QRCode(out,{text:url,width:230,height:230,correctLevel:QRCode.CorrectLevel.H});}
+async function startScan(){const result=document.getElementById('scanresult');if(!window.Html5Qrcode){result.textContent='Scanner library did not load. Check your internet connection.';return}try{if(!scanner)scanner=new Html5Qrcode('reader');await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:230,height:230}},decoded=>{result.textContent='Scanned: '+decoded;stopScan();if(/^https?:\/\//i.test(decoded))location.href=decoded},()=>{});}catch(e){result.textContent='Camera could not start. Allow camera permission and use the published HTTPS website.'}}
+async function stopScan(){if(scanner&&scanner.isScanning){try{await scanner.stop();scanner.clear()}catch(e){}}}
+</script>
+</body>
+</html>
